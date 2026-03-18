@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人主页</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <ul class="nav-links">
+                <li class="nav-item">
+                    <a href="#identity" class="nav-link" data-section="identity-section">
+                        <i class="fas fa-user-circle"></i>
+                        <span>基础身份</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#academic" class="nav-link" data-section="academic-section">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>学术背景</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#advanced" class="nav-link" data-section="advanced-section">
+                        <i class="fas fa-award"></i>
+                        <span>进阶加分</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#personal" class="nav-link" data-section="personal-section">
+                        <i class="fas fa-heart"></i>
+                        <span>个性化信息</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    
+    <header class="identity-section" id="identity">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-user-circle"></i>
+                <span>基础身份标识</span>
+            </h2>
+            <div class="profile-card section-content">
+                <button class="edit-btn">编辑资料</button>
+                <div class="avatar-container">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=young%20college%20student%20portrait%2C%20friendly%20smile%2C%20clear%20facial%20features%2C%20youthful%20appearance%2C%20professional%20headshot&image_size=square" alt="个人头像" class="avatar">
+                </div>
+                <h1 class="name" contenteditable="false">张宇杰</h1>
+                <div class="tags">
+                    <span class="tag" contenteditable="false">计算机科学专业2024级学生</span>
+                    <span class="tag" contenteditable="false">校优秀学生干部</span>
+                    <span class="tag" contenteditable="false">全栈开发爱好者</span>
+                    <button class="add-tag-btn">+ 添加标签</button>
+                </div>
+                <p class="bio" contenteditable="false">热爱编程，专注于Web全栈开发，善于团队协作，积极参与校园活动。希望通过技术创造有价值的产品，为社会做出贡献。</p>
+            </div>
+        </div>
+    </header>
+    
+    <!-- 编辑模态框 -->
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>编辑个人资料</h2>
+            <form id="editForm">
+                <div class="form-group">
+                    <label for="name">姓名</label>
+                    <input type="text" id="name" name="name" value="张宇杰">
+                </div>
+                <div class="form-group">
+                    <label for="bio">个人简介</label>
+                    <textarea id="bio" name="bio" rows="4">热爱编程，专注于Web全栈开发，善于团队协作，积极参与校园活动。希望通过技术创造有价值的产品，为社会做出贡献。</textarea>
+                </div>
+                <div class="form-group">
+                    <label for="skills">专业技能</label>
+                    <textarea id="skills" name="skills" rows="3">技术：Python (掌握)，SQL (掌握)，HTML/CSS (学习中)，Matlab (了解)
+非技术：文案写作 (掌握)，PPT制作 (掌握)，英语口语 (学习中)，数据分析 (学习中)</textarea>
+                </div>
+                <div class="form-group">
+                    <label for="avatar">头像URL</label>
+                    <input type="text" id="avatar" name="avatar" value="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=young%20college%20student%20portrait%2C%20friendly%20smile%2C%20clear%20facial%20features%2C%20youthful%20appearance%2C%20professional%20headshot&image_size=square">
+                </div>
+                <div class="form-group">
+                    <label>标签</label>
+                    <div id="tagInputs">
+                        <div class="tag-input-group">
+                            <input type="text" class="tag-input" value="计算机科学专业2024级学生">
+                            <button type="button" class="remove-tag-btn">×</button>
+                        </div>
+                        <div class="tag-input-group">
+                            <input type="text" class="tag-input" value="校优秀学生干部">
+                            <button type="button" class="remove-tag-btn">×</button>
+                        </div>
+                        <div class="tag-input-group">
+                            <input type="text" class="tag-input" value="全栈开发爱好者">
+                            <button type="button" class="remove-tag-btn">×</button>
+                        </div>
+                    </div>
+                    <button type="button" id="addTagInput">+ 添加标签</button>
+                </div>
+                <button type="submit" class="save-btn">保存</button>
+            </form>
+        </div>
+    </div>
+    
+    <section class="academic-section" id="academic">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-graduation-cap"></i>
+                <span>学术背景</span>
+            </h2>
+            <div class="academic-card section-content">
+                <div class="academic-item">
+                    <h3 class="item-title">教育机构详情</h3>
+                    <div class="institution-info">
+                        <p class="institution-name">北京大学，计算机科学技术学院，软件工程专业</p>
+                        <p class="enrollment-date">2024 Enrollment | Expected Graduation 2028</p>
+                        <p class="degree-level">本科学位</p>
+                    </div>
+                </div>
+                
+                <div class="academic-item">
+                    <h3 class="item-title">核心学术能力</h3>
+                    <div class="skills">
+                        <div class="skill-category">
+                            <h4 class="category-title">专业技能</h4>
+                            <ul class="skill-list">
+                                <li>技术：Python (掌握)，SQL (掌握)，HTML/CSS (学习中)，Matlab (了解)</li>
+                                <li>非技术：文案写作 (掌握)，PPT制作 (掌握)，英语口语 (学习中)，数据分析 (学习中)</li>
+                            </ul>
+                        </div>
+                        <div class="core-courses">
+                            <h4 class="category-title">核心课程</h4>
+                            <p>数据结构，操作系统，机器学习 (90+ 分)</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="academic-item">
+                    <h3 class="item-title">联系信息</h3>
+                    <div class="contact-info">
+                        <p class="email">邮箱：zhangming@pku.edu.cn</p>
+                        <p class="github">GitHub：<a href="https://github.com/zhangming" target="_blank">github.com/zhangming</a></p>
+                        <p class="wechat">微信：zhangming_pku (仅用于学术交流)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="advanced-section" id="advanced">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-award"></i>
+                <span>进阶加分信息</span>
+            </h2>
+            <div class="advanced-card section-content">
+                <div class="advanced-item">
+                    <h3 class="item-title">校园实践/经历</h3>
+                    <div class="experience-list">
+                        <div class="experience-item">
+                            <h4 class="experience-title">学生工作</h4>
+                            <ul class="experience-details">
+                                <li>计算机科学技术学院学生会宣传部部长 | 2023-2024</li>
+                                <li>班级学习委员 | 2022 - 至今</li>
+                            </ul>
+                        </div>
+                        <div class="experience-item">
+                            <h4 class="experience-title">实习经历</h4>
+                            <ul class="experience-details">
+                                <li>腾讯科技有限公司 产品部实习生 | 2024.07-2024.09 | 负责用户调研和需求整理</li>
+                            </ul>
+                        </div>
+                        <div class="experience-item">
+                            <h4 class="experience-title">校园项目</h4>
+                            <ul class="experience-details">
+                                <li>课程设计：图书管理系统 | 技术栈：Java+MySQL | 负责后端接口开发</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="advanced-item">
+                    <h3 class="item-title">竞赛/获奖成果</h3>
+                    <div class="award-list">
+                        <div class="award-item">
+                            <h4 class="award-title">学科竞赛</h4>
+                            <ul class="award-details">
+                                <li>全国大学生数学建模竞赛 省级二等奖 | 2024</li>
+                                <li>北京市大学生程序设计竞赛 参与奖 | 2023</li>
+                            </ul>
+                        </div>
+                        <div class="award-item">
+                            <h4 class="award-title">奖学金/荣誉</h4>
+                            <ul class="award-details">
+                                <li>校级一等奖学金 | 2022-2023 学年</li>
+                                <li>三好学生 | 2023</li>
+                            </ul>
+                        </div>
+                        <div class="award-item">
+                            <h4 class="award-title">证书</h4>
+                            <ul class="award-details">
+                                <li>CET-6（580+）</li>
+                                <li>计算机二级（Python）</li>
+                                <li>普通话二甲</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="advanced-item">
+                    <h3 class="item-title">学习/项目成果</h3>
+                    <div class="project-list">
+                        <div class="project-item">
+                            <h4 class="project-title">课程设计/小项目</h4>
+                            <ul class="project-details">
+                                <li>个人作业：校园二手交易平台原型设计 | 工具：Figma | 完成需求分析和页面设计</li>
+                            </ul>
+                        </div>
+                        <div class="project-item">
+                            <h4 class="project-title">科研相关</h4>
+                            <ul class="project-details">
+                                <li>参与李教授课题组 机器学习方向辅助研究 | 2024.03 - 至今</li>
+                            </ul>
+                        </div>
+                        <div class="project-item">
+                            <h4 class="project-title">学习计划</h4>
+                            <ul class="project-details">
+                                <li>正在学习：JavaWeb 框架 | 计划：2025 年考取软件设计师证书</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+
+            </div>
+        </div>
+    </section>
+    
+    <section class="personal-section" id="personal">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-heart"></i>
+                <span>个性化补充信息</span>
+            </h2>
+            <div class="personal-card section-content">
+                <div class="personal-item">
+                    <h3 class="item-title">兴趣爱好</h3>
+                    <div class="hobbies">
+                        <span class="hobby-tag">编程</span>
+                        <span class="hobby-tag">阅读</span>
+                        <span class="hobby-tag">校园跑</span>
+                        <span class="hobby-tag">辩论赛</span>
+                        <span class="hobby-tag">摄影</span>
+                    </div>
+                </div>
+                
+                <div class="personal-item">
+                    <h3 class="item-title">个人理念/学习感悟</h3>
+                    <div class="philosophy">
+                        <p>在学习中试错，在实践中成长</p>
+                        <p>专注专业学习，也热爱校园生活</p>
+                    </div>
+                </div>
+                
+                <div class="personal-item">
+                    <h3 class="item-title">额外链接</h3>
+                    <div class="links">
+                        <a href="https://blog.zhangming.com" target="_blank" class="link-item">个人博客</a>
+                        <a href="https://github.com/zhangming/projects" target="_blank" class="link-item">GitHub 项目</a>
+                        <a href="https://zhihu.com/people/zhangming" target="_blank" class="link-item">知乎</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script src="js/script.js"></script>
+</body>
+</html>

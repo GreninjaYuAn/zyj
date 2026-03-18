@@ -1,0 +1,902 @@
+/* 全局样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f5f5f5;
+    padding-top: 6rem;
+}
+
+/* 导航栏样式 */
+.navbar {
+    background-color: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+.nav-links {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    padding: 1rem 0;
+}
+
+.nav-item {
+    margin: 0 1rem;
+}
+
+.nav-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #667eea;
+    transition: all 0.3s ease;
+    padding: 0.5rem;
+    border-radius: 8px;
+}
+
+.nav-link:hover {
+    background-color: rgba(102, 126, 234, 0.1);
+    transform: translateY(-2px);
+}
+
+.nav-link i {
+    font-size: 1.5rem;
+    margin-bottom: 0.3rem;
+}
+
+.nav-link span {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* 详细信息样式 */
+.section-content {
+    max-height: none;
+    overflow: visible;
+    opacity: 1;
+}
+
+/* 基础身份标识区 */
+.identity-section {
+    background: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=university%20campus%20scenery%2C%20beautiful%20architecture%2C%20green%20lawns%2C%20clear%20sky%2C%20high%20quality%20photography&image_size=landscape_16_9') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    position: relative;
+}
+
+.identity-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1;
+}
+
+.identity-section .container {
+    position: relative;
+    z-index: 2;
+}
+
+.container {
+    max-width: 800px;
+    width: 100%;
+}
+
+.profile-card {
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    padding: 3rem;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.profile-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+/* 头像样式 */
+.avatar-container {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 2rem;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    animation: fadeInUp 1s ease-out;
+}
+
+.avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.avatar-container:hover .avatar {
+    transform: scale(1.05);
+}
+
+/* 姓名样式 */
+.name {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #333;
+    animation: fadeInUp 1s ease-out 0.2s both;
+}
+
+/* 身份标签样式 */
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    animation: fadeInUp 1s ease-out 0.4s both;
+    position: relative;
+}
+
+.tag {
+    background-color: rgba(240, 240, 240, 0.9);
+    color: #667eea;
+    padding: 0.6rem 1.2rem;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(5px);
+    animation: float 6s ease-in-out infinite;
+}
+
+/* 为每个标签添加不同的动画延迟和持续时间 */
+.tag:nth-child(1) {
+    animation-delay: 0s;
+    animation-duration: 6s;
+}
+
+.tag:nth-child(2) {
+    animation-delay: 1s;
+    animation-duration: 7s;
+}
+
+.tag:nth-child(3) {
+    animation-delay: 2s;
+    animation-duration: 5s;
+}
+
+.tag:nth-child(4) {
+    animation-delay: 0.5s;
+    animation-duration: 6.5s;
+}
+
+.tag:nth-child(5) {
+    animation-delay: 1.5s;
+    animation-duration: 5.5s;
+}
+
+.tag:hover {
+    background-color: #667eea;
+    color: white;
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    animation-play-state: paused;
+}
+
+/* 气泡飘浮动画 */
+@keyframes float {
+    0% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    25% {
+        transform: translateY(-10px) rotate(1deg);
+    }
+    50% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    75% {
+        transform: translateY(10px) rotate(-1deg);
+    }
+    100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+}
+
+/* 个人简介样式 */
+.bio {
+    font-size: 1.1rem;
+    color: #333;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+    animation: fadeInUp 1s ease-out 0.6s both;
+}
+
+/* 编辑按钮样式 */
+.edit-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background-color: rgba(102, 126, 234, 0.8);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.edit-btn:hover {
+    background-color: #667eea;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* 添加标签按钮样式 */
+.add-tag-btn {
+    background-color: rgba(102, 126, 234, 0.1);
+    color: #667eea;
+    border: 1px dashed #667eea;
+    border-radius: 20px;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.add-tag-btn:hover {
+    background-color: rgba(102, 126, 234, 0.2);
+    transform: translateY(-2px);
+}
+
+/* 模态框样式 */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background-color: white;
+    margin: 10% auto;
+    padding: 2rem;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close:hover {
+    color: #333;
+}
+
+.modal-content h2 {
+    margin-bottom: 1.5rem;
+    color: #333;
+}
+
+/* 表单样式 */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #333;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.2);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* 标签输入组样式 */
+#tagInputs {
+    margin-bottom: 1rem;
+}
+
+.tag-input-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.tag-input {
+    flex: 1;
+    margin-right: 0.5rem;
+}
+
+.remove-tag-btn {
+    background-color: #ff6b6b;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.remove-tag-btn:hover {
+    background-color: #ff5252;
+    transform: scale(1.1);
+}
+
+#addTagInput {
+    background-color: rgba(102, 126, 234, 0.1);
+    color: #667eea;
+    border: 1px dashed #667eea;
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#addTagInput:hover {
+    background-color: rgba(102, 126, 234, 0.2);
+}
+
+/* 保存按钮样式 */
+.save-btn {
+    background-color: #667eea;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.save-btn:hover {
+    background-color: #764ba2;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* 动画效果 */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 学术背景部分 */
+.academic-section {
+    background-color: white;
+    padding: 4rem 2rem;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 2rem;
+    animation: fadeInUp 1s ease-out;
+}
+
+.academic-card {
+    background-color: #f9f9f9;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    padding: 2.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.academic-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.academic-item {
+    margin-bottom: 2rem;
+    animation: fadeInUp 1s ease-out;
+}
+
+.academic-item:nth-child(2) {
+    animation-delay: 0.2s;
+    animation-fill-mode: both;
+}
+
+.academic-item:nth-child(3) {
+    animation-delay: 0.4s;
+    animation-fill-mode: both;
+}
+
+.item-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #667eea;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.institution-name {
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    color: #333;
+}
+
+.enrollment-date,
+.degree-level {
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 0.5rem;
+}
+
+.skills {
+    margin-top: 1rem;
+}
+
+.category-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+.skill-list {
+    list-style-type: none;
+    margin-bottom: 1rem;
+}
+
+.skill-list li {
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 0.3rem;
+    padding-left: 1.5rem;
+    position: relative;
+}
+
+.skill-list li::before {
+    content: "•";
+    color: #667eea;
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+}
+
+.core-courses p {
+    font-size: 0.95rem;
+    color: #666;
+}
+
+.contact-info p {
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 0.5rem;
+}
+
+.contact-info a {
+    color: #667eea;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contact-info a:hover {
+    color: #764ba2;
+    text-decoration: underline;
+}
+
+/* 进阶加分信息部分 */
+.advanced-section {
+    background-color: #f9f9f9;
+    padding: 4rem 2rem;
+}
+
+.advanced-card {
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    padding: 2.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.advanced-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.advanced-item {
+    margin-bottom: 2rem;
+    animation: fadeInUp 1s ease-out;
+}
+
+.advanced-item:nth-child(2) {
+    animation-delay: 0.2s;
+    animation-fill-mode: both;
+}
+
+.advanced-item:nth-child(3) {
+    animation-delay: 0.4s;
+    animation-fill-mode: both;
+}
+
+.advanced-item:nth-child(4) {
+    animation-delay: 0.6s;
+    animation-fill-mode: both;
+}
+
+.experience-list,
+.award-list,
+.project-list {
+    margin-top: 1rem;
+}
+
+.experience-item,
+.award-item,
+.project-item {
+    margin-bottom: 1.5rem;
+}
+
+.experience-title,
+.award-title,
+.project-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+.experience-details,
+.award-details,
+.project-details {
+    list-style-type: none;
+}
+
+.experience-details li,
+.award-details li,
+.project-details li {
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 0.3rem;
+    padding-left: 1.5rem;
+    position: relative;
+}
+
+.experience-details li::before,
+.award-details li::before,
+.project-details li::before {
+    content: "•";
+    color: #667eea;
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+}
+
+.personal-info {
+    margin-top: 1rem;
+}
+
+.personal-info p {
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 0.5rem;
+}
+
+/* 个性化补充信息部分 */
+.personal-section {
+    background-color: white;
+    padding: 4rem 2rem;
+}
+
+.personal-card {
+    background-color: #f9f9f9;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    padding: 2.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.personal-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.personal-item {
+    margin-bottom: 2rem;
+    animation: fadeInUp 1s ease-out;
+}
+
+.personal-item:nth-child(2) {
+    animation-delay: 0.2s;
+    animation-fill-mode: both;
+}
+
+.personal-item:nth-child(3) {
+    animation-delay: 0.4s;
+    animation-fill-mode: both;
+}
+
+/* 兴趣爱好标签样式 */
+.hobbies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 1rem;
+}
+
+.hobby-tag {
+    background-color: rgba(102, 126, 234, 0.1);
+    color: #667eea;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.hobby-tag:hover {
+    background-color: #667eea;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* 个人理念样式 */
+.philosophy {
+    margin-top: 1rem;
+}
+
+.philosophy p {
+    font-size: 1.1rem;
+    color: #333;
+    margin-bottom: 0.8rem;
+    font-style: italic;
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.philosophy p::before {
+    content: """;
+    font-size: 2rem;
+    color: #667eea;
+    position: absolute;
+    left: -0.5rem;
+    top: -0.5rem;
+}
+
+/* 额外链接样式 */
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.link-item {
+    background-color: rgba(102, 126, 234, 0.1);
+    color: #667eea;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.link-item:hover {
+    background-color: #667eea;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .identity-section {
+        padding: 1rem;
+    }
+    
+    .profile-card {
+        padding: 2rem;
+    }
+    
+    .avatar-container {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .name {
+        font-size: 2rem;
+    }
+    
+    .tags {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .tag {
+        width: 80%;
+    }
+    
+    .bio {
+        font-size: 1rem;
+    }
+    
+    .academic-section {
+        padding: 2rem 1rem;
+    }
+    
+    .advanced-section {
+        padding: 2rem 1rem;
+    }
+    
+    .personal-section {
+        padding: 2rem 1rem;
+    }
+    
+    .section-title {
+        font-size: 1.8rem;
+    }
+    
+    .academic-card,
+    .advanced-card,
+    .personal-card {
+        padding: 1.5rem;
+    }
+    
+    .item-title {
+        font-size: 1.2rem;
+    }
+    
+    .institution-name {
+        font-size: 1rem;
+    }
+    
+    .experience-title,
+    .award-title,
+    .project-title {
+        font-size: 1rem;
+    }
+    
+    .hobbies {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .hobby-tag {
+        width: 80%;
+        text-align: center;
+    }
+    
+    .links {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .link-item {
+        width: 80%;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .profile-card {
+        padding: 1.5rem;
+    }
+    
+    .name {
+        font-size: 1.8rem;
+    }
+    
+    .tag {
+        width: 90%;
+    }
+    
+    .academic-card,
+    .advanced-card {
+        padding: 1.2rem;
+    }
+    
+    .section-title {
+        font-size: 1.6rem;
+    }
+    
+    .item-title {
+        font-size: 1.1rem;
+    }
+    
+    .experience-details li,
+    .award-details li,
+    .project-details li {
+        font-size: 0.9rem;
+        padding-left: 1.2rem;
+    }
+}
